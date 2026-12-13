@@ -2,8 +2,9 @@
 // screen with angled panels down both sides and room in the middle for the orb (orb.ts).
 // Original art. The previous brain-network scene is in ~/.claude/backups/jarvis-working-2026-12-12.
 // Text that changes with the listener (status pill, current task) is drawn by orb.ts.
-// Fitted 2026-12-13 to the owner's screen (1536x864, sidebar always open): only about
-// x 290-1600 and y 120-760 of this 1600x1000 drawing shows there, so everything sits inside it.
+// Drawn on a 1600x1000 grid. orb.ts lays the parts out so each one pins to its own side of the
+// window (left column beside the sidebar, orb in the middle, right column at the right edge),
+// so the screen fits any window size.
 
 const CYAN = '#3fd8ff'
 const PALE = '#bff4ff'
@@ -55,8 +56,9 @@ function dots(side: -1 | 1): string {
   return out
 }
 
-export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-<style>
+// The scene in parts: shared styles and gradients, the background, and the three columns.
+export const PARTS = {
+  head: `<style>
 .blink{animation:blink 4s ease-in-out infinite}
 .gauge{transform-box:fill-box;transform-origin:left center;animation:gauge 9s ease-in-out infinite alternate}
 .g0{transform:scaleX(.35)}
@@ -80,16 +82,11 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
 <path d="M40 0H0V40" fill="none" stroke="${CYAN}" stroke-opacity=".035" stroke-width="1"/>
 </pattern>
-</defs>
+</defs>`,
+  bg: `
 <rect width="1600" height="1000" fill="url(#bg)"/>
-<rect width="1600" height="1000" fill="url(#grid)"/>
-<!-- crosshair above the orb -->
-<g stroke="${CYAN}" stroke-opacity=".3" stroke-width="1" fill="none">
-<path d="M945 118V180"/>
-<circle cx="945" cy="184" r="4"/>
-</g>
-<g class="drift" fill="${CYAN}" fill-opacity=".45">${dots(-1)}${dots(1)}</g>
-<!-- left: title and menu -->
+<rect width="1600" height="1000" fill="url(#grid)"/>`,
+  left: `<!-- left: title and menu -->
 <text x="333" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="300" letter-spacing="8" fill="#e6fbff">JARVIS</text>
 ${label(335, 196, 'ASSISTANT', 11, 0.85, 700)}
 <path d="M335 210H505L520 196H545" fill="none" stroke="${CYAN}" stroke-opacity=".7" stroke-width="1.5"/>
@@ -100,7 +97,18 @@ ${NAV}
 ${panel(330, 560, 215, 84)}
 <circle cx="362" cy="602" r="15" fill="none" stroke="${CYAN}" stroke-width="2.5"/>
 ${label(390, 592, 'CURRENT TASK', 10, 0.6)}
-<!-- right: status pill frame, its words drawn by orb.ts -->
+<g fill="none" stroke="${CYAN}" stroke-opacity=".35" stroke-width="2"><path d="M310 160V120H350"/></g>
+<g class="blink" fill="${CYAN}"><rect x="360" y="118" width="34" height="4"/><rect x="400" y="118" width="10" height="4"/></g>
+`,
+  centre: `
+<!-- crosshair above the orb -->
+<g stroke="${CYAN}" stroke-opacity=".3" stroke-width="1" fill="none">
+<path d="M945 118V180"/>
+<circle cx="945" cy="184" r="4"/>
+</g>
+<g class="drift" fill="${CYAN}" fill-opacity=".45">${dots(-1)}${dots(1)}</g>
+`,
+  right: `<!-- right: status pill frame, its words drawn by orb.ts -->
 <path d="M1375 126H1560V160H1355Z" fill="url(#panel)" stroke="${CYAN}" stroke-opacity=".6" stroke-width="1.5"/>
 <!-- right: assistant card -->
 ${panel(1340, 172, 220, 200)}
@@ -116,9 +124,6 @@ ${SKILLS}
 ${panel(1340, 382, 220, 92)}
 ${label(1356, 404, 'SYSTEM', 10, 0.6)}
 ${GAUGES}
-<!-- corner brackets -->
-<g fill="none" stroke="${CYAN}" stroke-opacity=".35" stroke-width="2">
-<path d="M310 160V120H350"/><path d="M1530 740H1570V700"/>
-</g>
-<g class="blink" fill="${CYAN}"><rect x="360" y="118" width="34" height="4"/><rect x="400" y="118" width="10" height="4"/></g>
-</svg>`
+<g fill="none" stroke="${CYAN}" stroke-opacity=".35" stroke-width="2"><path d="M1530 740H1570V700"/></g>
+`,
+}

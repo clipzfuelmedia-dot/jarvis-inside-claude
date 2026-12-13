@@ -2,6 +2,10 @@
 
 A Jarvis-style AI butler that lives **inside the Claude desktop app**. It isn't a separate assistant that takes over your computer: it's Claude itself with a holographic command-screen look, a British voice that reads replies aloud, and a "Jarvis" wake word.
 
+[![Jarvis in action: say "Jarvis", ask a question, and hear the answer](docs/preview.gif)](docs/preview.mp4)
+
+**[Watch the 45-second preview with sound](docs/preview.mp4)**
+
 ![The Full look: an arc-reactor orb in the middle, a menu on the left, and status panels on the right](docs/full-look.png)
 
 ## What you get
@@ -53,7 +57,7 @@ To remove the wake word: `powershell -ExecutionPolicy Bypass -File .\setup.ps1 -
 
 ## Good to know
 
-- **Screen size:** the Full look is laid out for a 1920×1080 screen with the Claude sidebar open. On other sizes, some panel edges may be cut off. Classic fits any size.
+- **Any screen size:** the Full look pins its left column beside the Claude sidebar, keeps the orb centred in the space that's left, and pins the right column to the window's edge. It fits wide, standard and laptop screens. In a narrow window, the left column hides first, then the right one.
 - **Hiding the chat:** the Full look hides messages, replies and tool rows. The app still draws a few of its own rows (the task list, a running tool, the end-of-turn question box), which a mod can't hide. Switch to Classic whenever you want to read the chat.
 - **Privacy:** the wake word is heard **offline** by Windows speech recognition. The text of each spoken reply is sent to Microsoft's free read-aloud service to make the voice. Nothing else leaves your PC.
 - **Logs:** `%USERPROFILE%\.claude\jarvis\listener.log`. To pause the wake word, create an empty file named `paused` in that folder.

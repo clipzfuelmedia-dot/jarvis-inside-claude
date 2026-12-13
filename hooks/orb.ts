@@ -100,11 +100,14 @@ function wave(mood: Mood, isFlat: boolean): string {
   return `${bars}${chevrons}${dash}<text x="${CX}" y="${y + 40}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="${mood.pale}" fill-opacity=".8">${mood.status}</text>`
 }
 
-// The words that change in the side panels drawn by scene.ts.
-function panels(mood: Mood): string {
+// The words that change in the side panels drawn by scene.ts: the status pill (right) and the current task (left).
+function pill(mood: Mood): string {
   return `<circle cx="1380" cy="143" r="4.5" fill="${mood.main}"/>
-<text x="1392" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="${mood.pale}">${mood.status}</text>
-<circle cx="362" cy="602" r="7" fill="${mood.main}" fill-opacity=".7"/>
+<text x="1392" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="${mood.pale}">${mood.status}</text>`
+}
+
+function task(mood: Mood): string {
+  return `<circle cx="362" cy="602" r="7" fill="${mood.main}" fill-opacity=".7"/>
 <text x="390" y="621" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6fbff">${mood.task}</text>`
 }
 
@@ -183,15 +186,24 @@ function statusBox(status: Status, mood: Mood): string {
   return infoBox(484, "WHAT'S HAPPENING", status.line, status.busy ? mood.accent : undefined) + infoBox(624, 'YOU SAID', status.heard || 'Nothing yet.')
 }
 
-export function orbSvg(mic: MicState, level: number, isSpeaking: boolean, status?: Status): string {
+// Room the app's sidebar takes on the left, in screen pixels (the Claude app's is about this wide).
+const SIDEBAR = 280
+
+// The whole screen. Each column is its own nested <svg> on the same 1600x1000 grid, all scaled
+// alike ("meet"), but pinned to a different place: the left column just right of the sidebar,
+// the orb in the middle of the room the sidebar leaves, the right column at the window's right
+// edge. A narrow window drops the left column first, then the right one.
+export function sceneWithOrb(parts: { head: string; bg: string; left: string; centre: string; right: string }, mic: MicState, level: number, isSpeaking: boolean, status?: Status): string {
   const state = isSpeaking ? 'speaking' : mic
   const mood = MOODS[state]
-  return `${STYLE}${DEFS}<g><g transform="translate(${CX} ${SHOW_Y}) scale(${SHRINK}) translate(${-CX} ${-CY})">${reactor(mood, level, state)}</g>${wave(mood, state === 'offline')}${panels(mood)}${status ? statusBox(status, mood) : ''}</g>`
-}
-
-// The HUD scene with the orb added on top of everything else in it.
-export function sceneWithOrb(scene: string, mic: MicState, level: number, isSpeaking: boolean, status?: Status): string {
-  const at = scene.lastIndexOf('</svg>')
-
-  return `${scene.slice(0, at)}${orbSvg(mic, level, isSpeaking, status)}${scene.slice(at)}`
+  const orb = `<g transform="translate(${CX} ${SHOW_Y}) scale(${SHRINK}) translate(${-CX} ${-CY})">${reactor(mood, level, state)}</g>${wave(mood, state === 'offline')}`
+  const fit = 'width="100%" height="100%" overflow="visible"'
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<style>@media (max-width: 1000px) {.col-left{display:none}} @media (max-width: 720px) {.col-right{display:none}}</style>
+${parts.head}${STYLE}${DEFS}
+<svg ${fit} viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${parts.bg}</svg>
+<svg class="col-left" x="${SIDEBAR}" ${fit} viewBox="290 0 1600 1000" preserveAspectRatio="xMinYMid meet">${parts.left}${task(mood)}</svg>
+<svg x="${SIDEBAR / 2}" ${fit} viewBox="${CX - 800} 0 1600 1000" preserveAspectRatio="xMidYMid meet">${parts.centre}${orb}</svg>
+<svg class="col-right" ${fit} viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid meet">${parts.right}${pill(mood)}${status ? statusBox(status, mood) : ''}</svg>
+</svg>`
 }

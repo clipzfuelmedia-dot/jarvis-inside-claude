@@ -3,7 +3,7 @@ import type { EngineInterface, Register, ThemeSetArgs, ThemeSound, ThemeStyle } 
 
 import { makeColors } from './make-colors.js'
 import { type MicState, sceneWithOrb } from './orb'
-import { SCENE } from './scene'
+import { PARTS } from './scene'
 import { sceneWithOrb as classicSceneWithOrb } from './orb-classic'
 import { SCENE as CLASSIC_SCENE } from './scene-classic'
 
@@ -476,7 +476,7 @@ export const register: Register = on => {
 
     return (
       <Svg
-        source={sceneWithOrb(SCENE, now.mic, now.level, now.isSpeaking, await read($, statusNow))}
+        source={sceneWithOrb(PARTS, now.mic, now.level, now.isSpeaking, await read($, statusNow))}
         alt="A blue command screen with side panels and an arc-reactor orb that lights up when Jarvis hears you"
       />
     )
