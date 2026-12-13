@@ -1,0 +1,9 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "description": "A Jarvis-style AI butler inside the Claude desktop app: a holographic command-screen look with a live arc-reactor orb, a British voice that reads replies aloud, and a \"Jarvis\" wake word.",
+  "author": { "name": "clipzfuelmedia-dot" },
+  "homepage": "https://github.com/clipzfuelmedia-dot/jarvis-inside-claude",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "jarvis-inside-claude",
+  "owner": { "name": "clipzfuelmedia-dot" },
+  "plugins": [{ "name": "jarvis", "source": "./" }]
+}
