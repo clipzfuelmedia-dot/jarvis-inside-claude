@@ -4,7 +4,7 @@ A Jarvis-style AI butler that lives **inside the Claude desktop app**. It isn't 
 
 [![Jarvis in action: say "Jarvis", ask a question, and hear the answer](docs/preview.gif)](docs/preview.mp4)
 
-**[Watch the 45-second preview with sound](docs/preview.mp4)**
+**[Watch the 80-second preview with sound](docs/preview.mp4)**
 
 ![The Full look: an arc-reactor orb in the middle, a menu on the left, and status panels on the right](docs/full-look.png)
 
