@@ -2,6 +2,8 @@
 
 A Jarvis-style AI butler that lives **inside the Claude desktop app**. It isn't a separate assistant that takes over your computer: it's Claude itself with a holographic command-screen look, a British voice that reads replies aloud, and a "Jarvis" wake word.
 
+![The Full look: an arc-reactor orb in the middle, a menu on the left, and status panels on the right](docs/full-look.png)
+
 ## What you get
 
 - **Three looks**, switched with the **Look** button above the message box or `/jarvis look full|classic|off`:
