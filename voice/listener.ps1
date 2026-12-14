@@ -452,6 +452,11 @@ while ($true) {
       }
       if ($null -ne $heard.Audio) {
         $gap = ($heard.Audio.AudioPosition - $script:lastOtherEnd).TotalSeconds
+        # A negative gap means the mic stream restarted (its clock went back to 0): forget the old mark.
+        if ($gap -lt 0) {
+          $script:lastOtherEnd = [TimeSpan]::Zero
+          $gap = $heard.Audio.AudioPosition.TotalSeconds
+        }
         if ($gap -lt $PAUSE_BEFORE) {
           Write-Log "ignored mid-sentence: '$($heard.Text)' ($conf, $([math]::Round($gap, 2)) s after other speech)"
           Note-OtherSpeech $heard
